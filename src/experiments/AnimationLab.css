@@ -1,0 +1,95 @@
+.animation-lab {
+  min-height: 620px;
+  height: 100%;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #f8fafc;
+  background: #0b1220;
+  border: 1px solid #263244;
+  border-radius: 12px;
+}
+.animation-lab__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.animation-lab__eyebrow, .animation-lab__label {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 10px;
+  letter-spacing: .12em;
+  font-weight: 700;
+}
+.animation-lab__header h2 { margin: 5px 0; font-size: 20px; }
+.animation-lab__sub { margin: 0; color: #94a3b8; font-size: 12px; }
+.animation-lab__tag {
+  border: 1px solid #475569;
+  color: #cbd5e1;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.animation-lab__stage {
+  min-height: 390px;
+  height: min(58vh, 620px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #080e19;
+  border: 1px solid #263244;
+  border-radius: 10px;
+}
+.animation-lab__stage > div { width: 100%; height: 100%; }
+.animation-lab__phase {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+  background: #111c2c;
+  border: 1px solid #263244;
+  border-radius: 9px;
+}
+.animation-lab__phase h3 { margin: 5px 0 3px; font-size: 16px; }
+.animation-lab__phase p { margin: 0; color: #9ca3af; font-size: 12px; }
+.animation-lab__beat { text-align: right; white-space: nowrap; }
+.animation-lab__beat strong { display: block; margin-top: 5px; font-size: 18px; }
+.animation-lab__controls { display: flex; flex-direction: column; gap: 12px; }
+.animation-lab__buttons { display: flex; align-items: center; gap: 8px; }
+.animation-lab__buttons button {
+  min-width: 76px; min-height: 36px; border: 0; border-radius: 7px;
+  padding: 0 13px; background: #2563eb; color: white; font-weight: 600;
+  cursor: pointer;
+}
+.animation-lab__buttons button.secondary { background: #334155; }
+.animation-lab__buttons label {
+  display: flex; align-items: center; gap: 7px; margin-left: auto;
+  color: #9ca3af; font-size: 12px;
+}
+.animation-lab__buttons select {
+  background: #1f2937; color: #f8fafc; border: 1px solid #475569;
+  border-radius: 6px; padding: 7px 9px;
+}
+.animation-lab__scrubber > div {
+  display: flex; justify-content: space-between; margin-bottom: 5px;
+  color: #94a3b8; font-size: 10px; font-variant-numeric: tabular-nums;
+}
+.animation-lab__scrubber strong { color: #e2e8f0; }
+.animation-lab__scrubber input { width: 100%; accent-color: #3b82f6; }
+.animation-lab__notice {
+  padding: 10px 12px; border-left: 3px solid #64748b;
+  background: #111827; color: #9ca3af; font-size: 11px; line-height: 1.5;
+}
+.animation-lab__notice strong { color: #e2e8f0; }
+@media (max-width: 650px) {
+  .animation-lab { padding: 12px; }
+  .animation-lab__header h2 { font-size: 17px; }
+  .animation-lab__stage { min-height: 330px; height: 46vh; }
+  .animation-lab__buttons { flex-wrap: wrap; }
+  .animation-lab__buttons label { margin-left: 0; }
+}

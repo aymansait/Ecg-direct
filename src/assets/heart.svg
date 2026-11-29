@@ -1,0 +1,458 @@
+
+import { useEffect, useRef, useState } from "react";
+import "./HeartView.css";
+
+// All times are milliseconds on the simulation timeline.
+
+const ACTIVATION_STAGES = [
+  // SA node
+  { id: "SA_cells", start: 0, end: 5, direction: "radial", origin: "top-left" },
+
+  // Internodal pathways
+  { id: "IN1_cells", start: 5, end: 35, direction: "vertical", origin: "top" },
+  { id: "IN2_cells", start: 5, end: 35, direction: "vertical", origin: "top" },
+  { id: "IN3_cells", start: 5, end: 40, direction: "vertical", origin: "top" },
+
+  // Bachmann's bundle
+  { id: "BB_cells", start: 15, end: 45, direction: "horizontal", origin: "left" },
+
+  // Atrial myocardium
+  { id: "RA_cells", start: 5, end: 80, direction: "radial", origin: "top-left" },
+  { id: "AS_cells", start: 30, end: 85, direction: "vertical", origin: "top" },
+  { id: "LA_cells", start: 40, end: 120, direction: "radial", origin: "top-left" },
+
+  // AV node
+  { id: "AVN_cells", start: 45, end: 200, direction: "vertical", origin: "top" },
+
+  // Bundle of His
+  { id: "HIS_cells", start: 200, end: 210, direction: "vertical", origin: "top" },
+
+  // Bundle branches
+  { id: "LBB_cells", start: 212, end: 230, direction: "vertical", origin: "top" },
+  { id: "RBB_cells", start: 225, end: 243, direction: "vertical", origin: "top" },
+
+  // Independent Purkinje networks
+  {
+    id: "L_Purkinje_cells",
+    selector: '#L_Purkinje_cells path[id^="PUR_L_cell_"]',
+    start: 230,
+    end: 265,
+    direction: "vertical",
+    origin: "bottom",
+  },
+  {
+    id: "R_Purkinje_cells",
+    selector: '#R_Purkinje_cells path[id^="PUR_R_cell_"]',
+    start: 243,
+    end: 278,
+    direction: "vertical",
+    origin: "bottom",
+  },
+];
+
+const ATRIAL_PLATEAU = 60;
+const ATRIAL_REPOLARIZATION = 40;
+
+// Septal activation
+const SEPTAL_INITIAL_START = 235;
+const SEPTAL_INITIAL_END = 250;
+const SEPTAL_MAIN_START = 250;
+const SEPTAL_MAIN_END = 285;
+
+const SEPTAL_INITIAL_BAND = 0.22;
+
+function safeGetBBox(el) {
+  try {
+    const box = el.getBBox();
+    if (!box || (!box.width && !box.height)) return null;
+    return box;
+  } catch {
+    return null;
+  }
+}
+
+function getCellCenters(elements) {
+  return elements
+    .map((el) => {
+      const box = safeGetBBox(el);
+      if (!box) return null;
+
+      return {
+        el,
+        x: box.x + box.width / 2,
+        y: box.y + box.height / 2,
+      };
+    })
+    .filter(Boolean);
+}
+
+function calculateCellPositions(elements, stage) {
+  const cells = getCellCenters(elements);
+  if (!cells.length) return [];
+
+  const minX = Math.min(...cells.map((c) => c.x));
+  const maxX = Math.max(...cells.map((c) => c.x));
+  const minY = Math.min(...cells.map((c) => c.y));
+  const maxY = Math.max(...cells.map((c) => c.y));
+
+  const originX =
+    stage.origin === "left"
+      ? minX
+      : stage.origin === "right"
+      ? maxX
+      : (minX + maxX) / 2;
+
+  const originY =
+    stage.origin === "top"
+      ? minY
+      : stage.origin === "bottom"
+      ? maxY
+      : (minY + maxY) / 2;
+
+  const distances = cells.map((cell) => {
+    if (stage.direction === "vertical") {
+      return stage.origin === "bottom"
+        ? maxY - cell.y
+        : cell.y - minY;
+    }
+
+    if (stage.direction === "horizontal") {
+      return stage.origin === "right"
+        ? maxX - cell.x
+        : cell.x - minX;
+    }
+
+    return Math.hypot(
+      cell.x - originX,
+      cell.y - originY
+    );
+  });
+
+  const maxDistance = Math.max(...distances, 1);
+
+  return cells.map((cell, index) => ({
+    el: cell.el,
+    progress: distances[index] / maxDistance,
+  }));
+}
+
+// Septum: initial transverse wave, followed by
+// propagation toward the apex.
+function calculateSeptalActivation(elements) {
+  const cells = getCellCenters(elements);
+  if (!cells.length) return [];
+
+  const minX = Math.min(...cells.map((c) => c.x));
+  const maxX = Math.max(...cells.map((c) => c.x));
+  const minY = Math.min(...cells.map((c) => c.y));
+  const maxY = Math.max(...cells.map((c) => c.y));
+
+  const height = Math.max(maxY - minY, 1);
+  const initialBoundary =
+    minY + height * SEPTAL_INITIAL_BAND;
+
+  const initialCells = cells.filter(
+    (cell) => cell.y <= initialBoundary
+  );
+
+  const remainingCells = cells.filter(
+    (cell) => cell.y > initialBoundary
+  );
+
+  const initialMinX = Math.min(
+    ...initialCells.map((c) => c.x)
+  );
+  const initialMaxX = Math.max(
+    ...initialCells.map((c) => c.x)
+  );
+
+  const initialWidth = Math.max(
+    initialMaxX - initialMinX,
+    1
+  );
+
+  const remainingMaxY = Math.max(
+    ...remainingCells.map((c) => c.y),
+    initialBoundary + 1
+  );
+
+  const remainingHeight = Math.max(
+    remainingMaxY - initialBoundary,
+    1
+  );
+
+  const result = [];
+
+  // Phase 1: left-to-right across the initial septal region.
+  initialCells.forEach((cell) => {
+    const progress = Math.max(
+      0,
+      Math.min(1, (cell.x - initialMinX) / initialWidth)
+    );
+
+    result.push({
+      el: cell.el,
+      start:
+        SEPTAL_INITIAL_START +
+        progress * (SEPTAL_INITIAL_END - SEPTAL_INITIAL_START),
+      isAtrial: false,
+    });
+  });
+
+  // Phase 2: remaining septal cells activate toward the apex.
+  remainingCells.forEach((cell) => {
+    const progress = Math.max(
+      0,
+      Math.min(
+        1,
+        (cell.y - initialBoundary) / remainingHeight
+      )
+    );
+
+    result.push({
+      el: cell.el,
+      start:
+        SEPTAL_MAIN_START +
+        progress * (SEPTAL_MAIN_END - SEPTAL_MAIN_START),
+      isAtrial: false,
+    });
+  });
+
+  return result;
+}
+
+export default function HeartView({ time = 0 }) {
+  const containerRef = useRef(null);
+  const cellsRef = useRef([]);
+
+  const [svgReady, setSvgReady] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadHeart() {
+      try {
+        setLoading(true);
+        setError("");
+        setSvgReady(false);
+
+        const response = await fetch("/heart.svg");
+
+        if (!response.ok) {
+          throw new Error(
+            `Could not load /heart.svg (${response.status})`
+          );
+        }
+
+        const svgText = await response.text();
+
+        const parsed = new DOMParser().parseFromString(
+          svgText,
+          "image/svg+xml"
+        );
+
+        if (parsed.querySelector("parsererror")) {
+          throw new Error("Invalid SVG file.");
+        }
+
+        const svg = document.importNode(
+          parsed.documentElement,
+          true
+        );
+
+        if (cancelled) return;
+
+        svg.classList.add("heart-svg");
+        svg.removeAttribute("width");
+        svg.removeAttribute("height");
+        svg.style.width = "100%";
+        svg.style.height = "auto";
+        svg.style.display = "block";
+
+        if (!containerRef.current) {
+          throw new Error("SVG container is not mounted.");
+        }
+
+        containerRef.current.replaceChildren(svg);
+
+        // Reveal activation layers without removing masks or clips.
+        const myocardiumLayer = svg.querySelector(
+          "#myocardium_activation_cells"
+        );
+
+        const purkinjeLayer = svg.querySelector(
+          "#purkinje_activation_cells"
+        );
+
+        myocardiumLayer?.removeAttribute("display");
+        purkinjeLayer?.removeAttribute("display");
+
+        // Explicitly reveal the septal group.
+        const septumGroup = svg.querySelector("#IVS_cells");
+
+        if (septumGroup) {
+          septumGroup.removeAttribute("display");
+          septumGroup.removeAttribute("visibility");
+          septumGroup.setAttribute("opacity", "1");
+        }
+
+        const animatedCells = [];
+
+        // Existing activation stages.
+        ACTIVATION_STAGES.forEach((stage) => {
+          const elements = stage.selector
+            ? Array.from(svg.querySelectorAll(stage.selector))
+            : Array.from(
+                svg.querySelectorAll(`#${stage.id} path[id]`)
+              );
+
+          const positionedCells = calculateCellPositions(
+            elements,
+            stage
+          );
+
+          if (!positionedCells.length) {
+            console.warn(`No cells found for ${stage.id}`);
+            return;
+          }
+
+          const isAtrial = [
+            "SA_cells",
+            "IN1_cells",
+            "IN2_cells",
+            "IN3_cells",
+            "BB_cells",
+            "RA_cells",
+            "AS_cells",
+            "LA_cells",
+          ].includes(stage.id);
+
+          positionedCells.forEach(({ el, progress }) => {
+            el.setAttribute("opacity", "0");
+
+            animatedCells.push({
+              el,
+              start:
+                stage.start +
+                progress * (stage.end - stage.start),
+              isAtrial,
+            });
+          });
+        });
+
+        // Register all 308 septal cells explicitly.
+        const septalElements = septumGroup
+          ? Array.from(
+              septumGroup.querySelectorAll(
+                'path[id^="IVS_cell_"]'
+              )
+            )
+          : [];
+
+        if (septalElements.length) {
+          const septalActivations =
+            calculateSeptalActivation(septalElements);
+
+          septalActivations.forEach((cell) => {
+            cell.el.setAttribute("opacity", "0");
+            animatedCells.push(cell);
+          });
+
+          console.log(
+            `Septum registered: ${septalActivations.length} cells`
+          );
+        } else {
+          console.warn("No septal activation cells were registered.");
+        }
+
+        if (!animatedCells.length) {
+          throw new Error("No activation cells found.");
+        }
+
+        cellsRef.current = animatedCells;
+
+        if (!cancelled) {
+          setSvgReady(true);
+          setLoading(false);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          console.error(err);
+          setError(err.message || "Unable to load heart.");
+          setLoading(false);
+        }
+      }
+    }
+
+    loadHeart();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Update activation and atrial repolarization.
+  useEffect(() => {
+    if (!svgReady) return;
+
+    cellsRef.current.forEach(({ el, start, isAtrial }) => {
+      const elapsed = time - start;
+      let opacity = 0;
+
+      if (elapsed >= 0) {
+        if (!isAtrial) {
+          // AV node, His-Purkinje and septum stay illuminated
+          // for this stage of development.
+          opacity = 0.95;
+        } else if (elapsed < ATRIAL_PLATEAU) {
+          opacity = 0.95;
+        } else if (
+          elapsed < ATRIAL_PLATEAU + ATRIAL_REPOLARIZATION
+        ) {
+          const progress =
+            (elapsed - ATRIAL_PLATEAU) /
+            ATRIAL_REPOLARIZATION;
+
+          const smooth =
+            progress * progress * (3 - 2 * progress);
+
+          opacity = 0.95 * (1 - smooth);
+        }
+      }
+
+      el.setAttribute("opacity", opacity.toFixed(3));
+    });
+  }, [time, svgReady]);
+
+  return (
+    <div className="heart-panel">
+      {loading && (
+        <div className="heart-loading">
+          Loading heart model...
+        </div>
+      )}
+
+      {error && (
+        <div className="heart-error">
+          {error}
+        </div>
+      )}
+
+      <div
+        ref={containerRef}
+        className="heart-svg-container"
+      />
+
+      {!loading && !error && (
+        <div className="heart-legend">
+          <span>
+            <span className="legend-dot" />
+            Electrical activation
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}

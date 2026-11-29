@@ -1,0 +1,33 @@
+
+.heart-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.heart-panel h2,
+.ecg-panel h2 {
+  color: white;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.heart-svg {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.heart-svg svg {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  max-height: 360px;
+  display: block;
+}
+
+.activation-overlay {
+  opacity: 0.85;
+  pointer-events: none;
+}

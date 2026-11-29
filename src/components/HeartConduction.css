@@ -1,0 +1,116 @@
+
+.heart-demo {
+  min-height: 100vh;
+  background: #101216;
+  color: white;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+}
+
+.heart-demo header {
+  margin-bottom: 30px;
+}
+
+.heart-demo header p {
+  color: #9298a3;
+  font-size: 13px;
+}
+
+.heart-map {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  height: 440px;
+  margin: auto;
+  background: #191d24;
+  border: 1px solid #303640;
+  border-radius: 14px;
+}
+
+.heart-region {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 115px;
+  min-height: 55px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #414955;
+  border: 1px solid #697585;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: background 0.2s;
+}
+
+.heart-region strong {
+  font-size: 15px;
+}
+
+.heart-region small {
+  font-size: 10px;
+  margin-top: 4px;
+  color: #d5dce5;
+}
+
+.heart-region.active {
+  background: #2879d1;
+  border-color: #78b9ff;
+  box-shadow: 0 0 18px #2879d177;
+}
+
+.heart-region.refractory {
+  background: #b87929;
+  border-color: #e6ad5c;
+}
+
+.heart-controls {
+  max-width: 650px;
+  margin: 25px auto;
+  background: #191d24;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.heart-controls input {
+  width: 100%;
+  margin: 15px 0;
+}
+
+.heart-controls button {
+  padding: 10px 20px;
+  margin-right: 10px;
+  background: #303a48;
+  color: white;
+  border: 1px solid #536174;
+  border-radius: 7px;
+}
+
+.heart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: #aeb8c5;
+  font-size: 12px;
+}
+
+@media (max-width: 500px) {
+  .heart-demo {
+    padding: 12px;
+  }
+
+  .heart-map {
+    height: 380px;
+  }
+
+  .heart-region {
+    width: 85px;
+    padding: 5px;
+  }
+
+  .heart-region small {
+    font-size: 8px;
+  }
+}

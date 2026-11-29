@@ -1,0 +1,119 @@
+
+.heart-animation-container {
+  width: 100%;
+  min-height: 500px;
+  background: #0c0d10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.heart-anatomy {
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  overflow: visible;
+}
+
+/* Electrical signal travelling along pathways */
+.signal {
+  stroke: #ffe66d;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  animation: electricalFlow 4s infinite;
+}
+
+.signal-1 {
+  animation-delay: 0s;
+}
+
+.signal-2 {
+  animation-delay: 0.8s;
+}
+
+.signal-3 {
+  animation-delay: 1.3s;
+}
+
+.signal-4 {
+  animation-delay: 1.9s;
+}
+
+@keyframes electricalFlow {
+  0%, 8% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  35% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  50%, 100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Node activation */
+.node {
+  fill: #ffe66d;
+  stroke: #fff3b0;
+  stroke-width: 3;
+  opacity: 0.15;
+}
+
+.sa-node {
+  animation: nodePulse 4s infinite;
+}
+
+.av-node {
+  animation: nodePulse 4s 0.75s infinite;
+}
+
+.his-node {
+  animation: nodePulse 4s 1.2s infinite;
+}
+
+@keyframes nodePulse {
+  0%, 10%, 100% {
+    opacity: 0.15;
+    filter: none;
+  }
+
+  15%, 35% {
+    opacity: 1;
+    filter: drop-shadow(0 0 9px #ffe66d);
+  }
+
+  45% {
+    opacity: 0.15;
+  }
+}
+
+.animation-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  color: #a8adb8;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffe66d;
+  box-shadow: 0 0 8px #ffe66d;
+}

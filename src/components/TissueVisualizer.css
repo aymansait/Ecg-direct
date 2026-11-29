@@ -1,0 +1,205 @@
+
+.visualizer {
+  min-height: 100vh;
+  background: #101216;
+  color: #f1f1f1;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+}
+
+.visual-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.visualizer h1 {
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.visualizer h2 {
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.visualizer p {
+  color: #9298a3;
+  font-size: 13px;
+  margin: 0;
+}
+
+.simulation-clock {
+  text-align: right;
+}
+
+.simulation-clock span {
+  display: block;
+  font-size: 10px;
+  color: #9298a3;
+}
+
+.simulation-clock strong {
+  font-size: 24px;
+  display: block;
+  margin-top: 5px;
+}
+
+.visual-panel,
+.controls-panel {
+  background: #191d24;
+  border: 1px solid #303640;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.layers-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin: 28px 0;
+}
+
+.layer {
+  background: #13171d;
+  padding: 14px;
+  border: 1px solid #303640;
+  border-radius: 10px;
+}
+
+.layer-title {
+  color: #aab5c5;
+  font-size: 12px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.tissue-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+  width: 190px;
+}
+
+.tissue-cell {
+  aspect-ratio: 1;
+  border: 1px solid #454c57;
+  border-radius: 4px;
+  background: #444b55;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s;
+}
+
+.tissue-cell:hover {
+  border: 2px solid white;
+}
+
+.tissue-cell.active {
+  background: #3989e8;
+  border-color: #75b5ff;
+  box-shadow: 0 0 12px #3989e877;
+}
+
+.tissue-cell.refractory {
+  background: #d99537;
+  border-color: #f1b65d;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 12px;
+  color: #b5bbc5;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+.legend .resting {
+  background: #444b55;
+}
+
+.legend .active {
+  background: #3989e8;
+}
+
+.legend .refractory {
+  background: #d99537;
+}
+
+.control-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.control-buttons button {
+  background: #292f39;
+  color: white;
+  border: 1px solid #414956;
+  padding: 10px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.controls-panel label {
+  display: block;
+  font-size: 13px;
+  color: #b5bbc5;
+  margin-bottom: 10px;
+}
+
+.controls-panel input {
+  width: 100%;
+}
+
+.visualizer footer {
+  text-align: center;
+  color: #737b87;
+  font-size: 11px;
+  padding: 15px;
+}
+
+@media (max-width: 650px) {
+  .visualizer {
+    padding: 14px;
+  }
+
+  .visual-header {
+    align-items: flex-start;
+  }
+
+  .visualizer h1 {
+    font-size: 19px;
+  }
+
+  .layers-container {
+    gap: 12px;
+  }
+
+  .tissue-grid {
+    width: min(190px, 38vw);
+  }
+
+  .layer {
+    padding: 9px;
+  }
+}

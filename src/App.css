@@ -1,0 +1,410 @@
+
+/* GLOBAL RESET */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #0b1120;
+  color: #f8fafc;
+  font-family: Arial, sans-serif;
+}
+
+/* MAIN DASHBOARD */
+
+.app {
+  width: 100%;
+  height: 100dvh;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.left-column,
+.right-column {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.heart-panel,
+.simulation-controls,
+.right-column {
+  background: #111827;
+  border: 1px solid #263244;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.left-column {
+  height: 100%;
+}
+
+/* HEART PANEL */
+
+.heart-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.heart-panel h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.heart-svg {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.heart-svg svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* HEART SIMULATION CONTROLS */
+
+.simulation-controls {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.control-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.control-buttons button {
+  flex: 1;
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.control-buttons button:last-child {
+  background: #374151;
+}
+
+.control-buttons button:active {
+  transform: scale(0.98);
+}
+
+.speed-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.speed-control select {
+  max-width: 75px;
+}
+
+.timeline-container {
+  width: 100%;
+}
+
+.timeline-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.timeline-labels strong {
+  color: #f8fafc;
+  font-size: 13px;
+}
+
+.timeline-container input[type="range"] {
+  width: 100%;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+/* SHARED ECG SCROLL CONTROL */
+
+.ecg-scroll-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 100%;
+  background: #111827;
+  border: 1px solid #263244;
+  border-radius: 10px;
+}
+
+.ecg-scroll-control input {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 24px;
+  height: 75%;
+  margin: 0;
+  accent-color: #3b82f6;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+/* RIGHT ECG PANEL */
+
+.right-column {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 10px;
+}
+
+/* EXISTING ECG VIEWER STYLES */
+
+.ecg-viewer {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: #101010;
+  color: white;
+  overflow: hidden;
+}
+
+.ecg-main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.ecg-main-header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.ecg-main-header p {
+  color: #999;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.ecg-selectors {
+  display: flex;
+  gap: 12px;
+}
+
+.ecg-selectors label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #aaa;
+  font-size: 11px;
+}
+
+.ecg-selectors select,
+.ecg-main-buttons select {
+  background: #292929;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 5px;
+  padding: 9px;
+}
+
+.ecg-window-info,
+.ecg-calibration {
+  flex-shrink: 0;
+  color: #999;
+  font-size: 11px;
+}
+
+.ecg-main-chart {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.ecg-main-waveform {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #171313;
+}
+
+.ecg-main-controls {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ecg-main-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ecg-main-buttons button {
+  background: #292929;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 5px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.ecg-main-buttons button:active {
+  transform: scale(0.98);
+}
+
+.ecg-main-timeline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.ecg-main-timeline input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #e5b94c;
+  cursor: pointer;
+}
+
+.ecg-chart-surface {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff8f8;
+}
+
+/* LOADING AND ERRORS */
+
+.ecg-loading,
+.ecg-error {
+  padding: 20px;
+  color: white;
+}
+
+.ecg-error {
+  color: #ff7777;
+}
+
+/* SHORTER SCREENS */
+
+@media (max-height: 750px) {
+  .ecg-viewer {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .ecg-main-header h2 {
+    font-size: 18px;
+  }
+
+  .ecg-main-controls {
+    gap: 7px;
+  }
+}
+
+/* NARROWER SCREENS */
+
+@media (max-width: 760px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 0.9fr) 24px minmax(0, 1.1fr);
+    gap: 4px;
+  }
+
+  .app {
+    padding: 5px;
+  }
+
+  .right-column {
+    padding: 6px;
+  }
+
+  .ecg-viewer {
+    padding: 9px;
+    gap: 9px;
+  }
+
+  .ecg-main-header {
+    flex-wrap: wrap;
+  }
+
+  .ecg-main-header h2 {
+    font-size: 16px;
+  }
+
+  .ecg-selectors {
+    gap: 6px;
+  }
+
+  .ecg-selectors select {
+    padding: 6px;
+  }
+
+  .ecg-main-buttons button {
+    padding: 8px 12px;
+  }
+}
+
+/* Private authoring workspaces */
+.app-workspaces{display:flex;flex-direction:column;gap:10px;padding:14px;}
+.workspace-header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-shrink:0;}
+.workspace-header h1{margin:0;font-size:20px;letter-spacing:-.3px;}
+.workspace-header p{margin:4px 0 0;color:#94a3b8;font-size:12px;}
+.workspace-tabs{display:flex;gap:6px;padding:4px;background:#111827;border:1px solid #263244;border-radius:10px;}
+.workspace-tabs button{border:0;border-radius:7px;padding:9px 13px;background:transparent;color:#aebbd0;font-weight:600;cursor:pointer;}
+.workspace-tabs button.active{background:#26364c;color:#fff;}
+.workspace-content{flex:1;min-height:0;overflow:hidden;}
+.workspace-content>.heart-engine-panel{height:100%;}
+.workspace-content>.app{height:100%;padding:0;}
+@media(max-width:760px){.app-workspaces{padding:8px;}.workspace-header{align-items:flex-start;flex-direction:column;}.workspace-tabs{width:100%;}.workspace-tabs button{flex:1;padding:8px 6px;font-size:11px;}}

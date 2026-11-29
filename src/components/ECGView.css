@@ -1,0 +1,95 @@
+
+.ecg-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.ecg-screen {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #101b18;
+}
+
+.ecg-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 600 / 180;
+}
+
+.ecg-labels {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  color: #a5b5aa;
+  font-size: 11px;
+}
+
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.simulation-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: white;
+}
+
+.time-display {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.time-display span {
+  color: #a5b5aa;
+  font-size: 12px;
+}
+
+.control-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.control-buttons button {
+  padding: 9px 16px;
+  border: 1px solid #46534c;
+  border-radius: 6px;
+  background: #202b25;
+  color: white;
+}
+
+.timeline {
+  width: 100%;
+  color: white;
+}
+
+.timeline label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.timeline input {
+  width: 100%;
+  accent-color: #54e89a;
+}
+
+.timeline-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #a5b5aa;
+  font-size: 11px;
+}
