@@ -1,11 +1,11 @@
 
 
 const RECORDINGS = [
-  { id: "00014", label: "ECG 00014", base: "/ecg/00014_hr" },
-  { id: "00021", label: "ECG 00021", base: "/ecg/00021_hr" },
-  { id: "00029", label: "ECG 00029", base: "/ecg/00029_hr" },
-  { id: "00031", label: "ECG 00031", base: "/ecg/00031_hr" },
-  { id: "00033", label: "ECG 00033", base: "/ecg/00033_hr" },
+  { id: "00014", label: "ECG 00014", base: `${import.meta.env.BASE_URL}ecg/00014_hr` },
+  { id: "00021", label: "ECG 00021", base: `${import.meta.env.BASE_URL}ecg/00021_hr` },
+  { id: "00029", label: "ECG 00029", base: `${import.meta.env.BASE_URL}ecg/00029_hr` },
+  { id: "00031", label: "ECG 00031", base: `${import.meta.env.BASE_URL}ecg/00031_hr` },
+  { id: "00033", label: "ECG 00033", base: `${import.meta.env.BASE_URL}ecg/00033_hr` },
 ];
 
 
