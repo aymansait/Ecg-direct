@@ -131,7 +131,7 @@ export default function BeatAnalyzer() {
 
     async function load() {
       try {
-        const response = await fetch("/ecg/00033_hr.dat");
+        const response = await fetch(`${import.meta.env.BASE_URL}ecg/00033_hr.dat`);
 
         if (!response.ok) {
           throw new Error(
